@@ -89,7 +89,7 @@ This step generates the POCOs but does not write them out as files yet.
   "PropertyNullableIfDefaultAndNotPk": false
 }
 ```
-* _Namespace_: The namespace to assign to each POCO contained in the current flow
+* _Namespace_ (mandatory): The namespace to assign to each POCO contained in the current flow
 * _ClassAccessModifier_: can be blank, `private`, `internal`, or `public`
 * _ClassPartial_: POCOs will be generated as partial classes, to allow for custom code injection
 * _VirtualNavigationProperties_: All navigation properties will have the `virtual` keyword
