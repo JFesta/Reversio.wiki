@@ -56,8 +56,8 @@ The load step must be executed first in a flow. It is the only step that actuall
   }
 }
 ```
-* _EntityTypes_ (mandatory): which entity to load; currently only "Table" and "View" are supported
-* _Schemas_: list of schemas from which to read; if nothing is specified, no filter will be applied and all schemas will be used
+* _EntityTypes_ (mandatory): which entity to load; currently only `Table` and `View` are supported
+* _Schemas_: list of schemas to read; if nothing is specified, no filter will be applied and all schemas will be read
 * _ExcludeExact_: Will exclude objects with a name matching exactly the specified blacklist; the name can be in the form `TableName` or `Schema.TableName`
 * _ExcludeRegex_: Will exclude every object that matches at least one of the specified blacklist regexes
 
@@ -66,7 +66,7 @@ This step generates the POCOs but does not write them out as files yet.
 ```json
 {
   "StepType": "PocoGenerate",
-  "Namespace": "",
+  "Namespace": "MyProject.Model",
   "ClassAccessModifier": "public",
   "ClassPartial": true,
   "VirtualNavigationProperties": false,
@@ -106,7 +106,7 @@ This step writes the POCOs generated in the previous step to an output folder.
 ```json
 {
   "StepType": "PocoWrite",
-  "OutputPath": "./",
+  "OutputPath": "./Model",
   "CleanFolder": true,
   "Exclude": {
     "ExcludeExact": [],
@@ -123,10 +123,10 @@ This step writes the DbContext.
 ```json
 {
   "StepType": "DbContext",
-  "OutputPath": "./MyDbContext.cs",
-  "Namespace": "",
+  "OutputPath": "./Model/MyDbContext.cs",
+  "Namespace": "MyProject.Model",
   "ClassName": "MyDbContext",
-  "Extends": [ "MyDbContext" ],
+  "Extends": [ "DbContext" ],
   "IncludeIndices": true
 }
 ```
