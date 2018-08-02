@@ -116,7 +116,7 @@ This step writes the POCOs generated in the previous step to an output folder.
 ```
 * _OutputPath_ (mandatory): Where to store the POCOs; must be a folder
 * _CleanFolder_: If `true`, every .cs file.cs in the output path will be deleted prior to execution; this prevents old, unused files to be carried over when a table gets renamed or deleted
-* _Exclude_: Follows the same rules described for the Load step, but it's applied on POCOs: excluded POCOs won't be written in the output folder but will still appear on the DbContext; use this if you want a custom class to be used in the DbContext but you don't want Reversio to generate/overwrite an omonym
+* _Exclude_: Follows the same rules described for the Load step, but it's applied on POCOs: excluded POCOs won't be written in the output folder but will still appear on the DbContext; use this if you want a custom class to be used in the DbContext but you don't want Reversio to generate/overwrite an omonym; rules will be applied to Table names, not POCO names
 
 ## DbContext
 This step writes the DbContext.
