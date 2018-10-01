@@ -1,5 +1,5 @@
 # Settings
-Reversio can parse one or more settings file at a time; each settings file can contain one or more _jobs_. A job contains a sequence of _steps_, and the steps are grouped in _flows_.
+Reversio can parse one or more settings file at a time; each settings file can contain one or more _jobs_. A job contains a sequence of _steps_, and some steps are grouped in _flows_.
 Each file is processed in order, and each job/step is processed in the order it appears in the file.
 
 The root of a settings file looks like this:
@@ -33,7 +33,7 @@ Steps in a job must comply with the following ordering rule:
 ```
 ((Load)+ PocoGenerate PocoWrite)+ DbContext*
 ```
-You can _Load_ entities from the source multiple times (assuming that each time you load different entities), then you can _PocoGenerate_ them. This sequence is called _flow_. When you generate the POCOs, the flow is _closed_ and you can't load more entities in it until a _PocoWrite_ is executed. After that, you can create a new flow as as a sequence of Load(s)-PocoGenerate-PocoWrite. 
+You can _Load_ entities from the source multiple times (assuming that each time you load different entities), then you can _PocoGenerate_ them. This sequence is called _Flow_. When you generate the POCOs, the flow is _closed_ and you can't load more entities in it until a _PocoWrite_ is executed. After that, you can create a new flow as as a sequence of Load(s)-PocoGenerate-PocoWrite. 
 All POCOs generated in each flow will feed the resulting DbContext. The _DbContext_ step is always to be executed last.
 If you want to generate multiple DbContexts, you must generate each in a separated job.
 
