@@ -96,10 +96,10 @@ This step generates the POCOs but does not write them out as files yet.
 * _Usings_: additional namespaces to be added in the `using` section
 * _Extends_: all POCOs will extend/implement the specified class/interfaces
 * _ClassNameReplace_: A list of custom policies to format class names by replacing/removing parts based on a regex matching
-* _ClassNameForcePascalCase_: Reversio will try to convert a class name to PascalCase where possible; this happens after the regex-based replaces
+* _ClassNameForcePascalCase_: if `true`, Reversio will try to convert a class name to PascalCase where possible; this happens after the regex-based replaces; defaults as `false`
 * _PropertyNameReplace_: Same as _ClassNameReplace_, but applies to property names
 * _PropertyNameForcePascalCase_: Same as _ClassNameForcePascalCase_, but applies to property names
-* _PropertyNullableIfDefaultAndNotPk_: If a column is nullable but has a default value, the corresponding property will be market as `Nullable` where applicable
+* _PropertyNullableIfDefaultAndNotPk_: If a column is nullable but has a default value, the corresponding property will be marked as `Nullable` where applicable; defaults as `false`
 
 ## PocoWrite
 This step writes the POCOs generated in the previous step to an output folder.
@@ -139,12 +139,12 @@ This step writes the DbContext.
 * _StubOutputPath_: Must be a file path and not a folder; if specified, in this location will be generated a partial class containing stubs as virtual/abstract methods, a stub for each entity; you can then override just the methods you are interested in; if the *StubOutputPath* equals the *OutputPath*, the stubs will be generated in the same class file where the DbSets are
 * _Namespace_ (mandatory): Namespace to assign to the DbContext class
 * _ClassName_ (mandatory): DbContext class name
-* _ClassAbstract_: If *true*, DbContext will be an abstracts class and all its stubs will be abstract as well; defaults as *false*
+* _ClassAbstract_: If `true`, DbContext will be an abstract class and all its stubs will be abstract as well; defaults as `false`
 * _Extends_: the DbContext will extend/implement the specified class/interfaces (e.g. `DbContext`, `IdentityContext`, etc.)
 * _IncludeOnModelCreatingStub_: defaults as `""`
 * * `"Call"`: At the end of the `OnModelCreating()` method, a `OnModelCreatingNext()` method stub call will be made; you must define the method yourself in a custom partial class or subclass in order to correctly compile your code
 * * `"Signature"`: Same as above, but the method signature will be generated in the stubs locations (see _StubOutputPath_)
 * * `""`: `OnModelCreatingNext()` won't be called or generated
-* _IncludeIndices_: indices will be included where applicable in the form of `HasIndex()` calls
-* _IncludeViews_: if *true*, views will be included as Query Types, in the form of `DbQuery` properties; defaults as *false*
-* _IncludeTablesWithoutPK_: EF can't use tables without PK as Entities, but can use them as Query Types; if this setting is *true*, the DbContext will have a `DbQuery` property for each table without PK, but also for each of them a stub will be generated: the user must specify how to access the table through custom code; defaults as *false*
+* _IncludeIndices_: indices will be included where applicable in the form of `HasIndex()` calls; default as `false`
+* _IncludeViews_: if *true*, views will be included as Query Types, in the form of `DbQuery` properties; defaults as `false`
+* _IncludeTablesWithoutPK_: EF can't use tables without PK as Entities, but can use them as Query Types; if this setting is *true*, the DbContext will have a `DbQuery` property for each table without PK, but also for each of them an appropriate stub will be generated: the user must specify how to access the table through custom code; defaults as `false`
